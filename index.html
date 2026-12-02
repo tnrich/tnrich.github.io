@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thomas Willheim · Senior Full-Stack Engineer</title>
+<meta name="description" content="Thomas Willheim is a senior full-stack engineer (TypeScript, React, Node, GraphQL, Postgres) with 11 years building software for biotech R&D, and the creator of Open Vector Editor.">
+<meta property="og:title" content="Thomas Willheim · Senior Full-Stack Engineer">
+<meta property="og:description" content="11 years building software for scientists. Creator of Open Vector Editor. Open to remote roles.">
+<meta property="og:image" content="img/ove.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1316" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%230f766e' stroke-width='12'/%3E%3Cpath d='M50 16 A34 34 0 0 1 84 50' fill='none' stroke='%23e4572e' stroke-width='12'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fbfaf7; --bg2: #f2efe8; --card: #ffffff; --ink: #16202a; --muted: #5a6470; --line: #e3ded3;
+    --teal: #0f766e; --teal-soft: #d6efec; --coral: #e4572e; --blue: #2563eb; --violet: #8b5cf6; --amber: #d97706;
+    --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e1316; --bg2: #141b1f; --card: #161e23; --ink: #e8edf0; --muted: #9aa6ae; --line: #253037;
+            --teal: #2dd4bf; --teal-soft: #123a36; --coral: #ff7a52; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  a:hover { color: var(--coral); }
+  :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 16px; top: 12px; background: var(--card); padding: 8px 12px; z-index: 10; }
+
+  header.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+               backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--ink); text-decoration: none; }
+  .nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .nav ul a { color: var(--muted); text-decoration: none; }
+  .nav ul a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font-weight: 600;
+         font-size: 15px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .btn:hover { border-color: var(--teal); color: var(--teal); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.primary:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .nav .btn { padding: 7px 14px; font-size: 14px; }
+  @media (max-width: 720px) { .nav ul { display: none; } }
+
+  .hero { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 56px; }
+  @media (max-width: 900px) { .hero { grid-template-columns: minmax(0,1fr); padding-top: 40px; } .hero svg { max-width: 440px; margin: 0 auto; } }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--teal);
+            background: var(--teal-soft); padding: 5px 12px; border-radius: 999px; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 25%, transparent); }
+  h1 { font-family: var(--serif); font-size: clamp(40px, 6vw, 60px); line-height: 1.05; margin: 18px 0 14px; letter-spacing: -0.5px; }
+  .lede { font-size: 20px; color: var(--muted); margin: 0 0 26px; max-width: 34em; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero svg { width: 100%; height: auto; overflow: visible; padding: 0 28px; }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .stat b { font-size: 22px; } .apps { grid-template-columns: minmax(0,1fr); } }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--coral); margin: 0 0 8px; }
+  h2 { font-family: var(--serif); font-size: clamp(28px, 4vw, 38px); line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.3px; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  .sub { color: var(--muted); max-width: 42em; margin: 0 0 32px; }
+
+  .feature { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 36px; align-items: center; }
+  @media (max-width: 900px) { .feature { grid-template-columns: minmax(0,1fr); } }
+  .shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 50px -24px rgba(15, 30, 40, .35); background: #fff; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .stat b { display: block; font-family: var(--serif); font-size: 26px; line-height: 1.1; }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  .role { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .role h3 { font-size: 22px; margin: 0; }
+  .role .meta { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card .tag { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: .5px; text-transform: uppercase;
+               padding: 2px 8px; border-radius: 6px; margin-bottom: 10px; color: #fff; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15.5px; }
+  .card li { margin: 6px 0; }
+  .card li strong { color: var(--ink); font-weight: 600; }
+
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .app { display: flex; gap: 18px; align-items: flex-start; }
+  .app img { width: 72px; height: 72px; border-radius: 18px; flex: none; box-shadow: 0 6px 16px -8px rgba(0,0,0,.4); }
+  .app p { margin: 4px 0 10px; color: var(--muted); font-size: 15.5px; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14.5px; font-weight: 600; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { font-size: 14px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+  .prs { columns: 2; column-gap: 32px; padding-left: 18px; color: var(--muted); font-size: 15.5px; }
+  .prs li { margin: 5px 0; break-inside: avoid; }
+  @media (max-width: 640px) { .prs { columns: 1; } }
+
+  .about { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 40px; }
+  @media (max-width: 900px) { .about { grid-template-columns: minmax(0,1fr); } }
+  .about p { margin: 0 0 14px; }
+  dl.facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; font-size: 15.5px; }
+  dl.facts dt { font-family: var(--mono); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; padding-top: 2px; }
+  dl.facts dd { margin: 0; }
+
+  .contact { text-align: center; padding: 80px 0; }
+  .contact h2 { margin-bottom: 10px; }
+  .contact .sub { margin: 0 auto 26px; }
+  .contact .cta { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Thomas Willheim</a>
+    <ul>
+      <li><a href="#ove">Open Vector Editor</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a class="btn" href="resume.pdf">Resume</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <div>
+      <span class="status">Open to remote roles</span>
+      <h1>I build software for scientists.</h1>
+      <p class="lede">I'm a <strong>senior full-stack engineer</strong> with 11 years at TeselaGen, building a LIMS for synthetic biology:
+        TypeScript and React up front, GraphQL and Postgres underneath. I created <strong>Open Vector Editor</strong>, an open-source DNA editor
+        used in lab software across the field, and I work agent-first with Claude Code.</p>
+      <div class="cta">
+        <a class="btn primary" href="resume.pdf">Download resume</a>
+        <a class="btn" href="mailto:trich1230@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/tnrich">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/thomas-willheim-204a4092/">LinkedIn</a>
+      </div>
+    </div>
+    <svg id="plasmid" viewBox="0 0 500 500" role="img" aria-label="A plasmid map in the style of Open Vector Editor, with features labeled TypeScript, React, Node and Bun, Postgres, GraphQL, AI agents, Bioengineering and Open source."></svg>
+  </div>
+
+  <section id="ove">
+    <div class="wrap">
+      <div class="feature">
+        <a class="shot" href="https://teselagen.github.io/tg-oss/ove/#/Editor" aria-label="Open the live Open Vector Editor demo">
+          <img src="img/ove.jpg" width="1150" height="690" alt="Open Vector Editor showing a circular plasmid map with annotated features and the matching sequence view.">
+        </a>
+        <div>
+          <p class="eyebrow">Open source</p>
+          <h2>Open Vector Editor</h2>
+          <p>A React/Redux editor for viewing and designing DNA and protein sequences: circular and linear maps, annotations,
+            restriction enzymes, digests, PCR primers, alignments, and import/export for GenBank, FASTA and SnapGene files.</p>
+          <p>I wrote it and maintain it, along with the packages around it (<code>bio-parsers</code>, <code>sequence-utils</code>,
+            a UI kit) and a desktop version. Teams embed it in their own lab software.</p>
+          <div class="stats">
+            <div class="stat"><b>~15k</b><span>npm downloads / month</span></div>
+            <div class="stat"><b>300+</b><span>GitHub stars, current + original repo</span></div>
+            <div class="stat"><b>110+</b><span>forks</span></div>
+          </div>
+          <div class="links">
+            <a href="https://teselagen.github.io/tg-oss/ove/#/Editor">Try the live demo →</a>
+            <a href="https://github.com/TeselaGen/tg-oss">Source on GitHub →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <p class="eyebrow">Work</p>
+      <div class="role">
+        <h3>TeselaGen · Senior Software Engineer</h3>
+        <span class="meta">Remote · 2015 – present</span>
+      </div>
+      <p class="sub">TeselaGen makes a LIMS and design-build-test-learn platform for biotech R&amp;D. I own work end to end,
+        from the Postgres schema to the last bit of UI polish, and I was the most active contributor on the platform in 2026.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag" style="background:var(--blue)">Platform</span>
+          <h3>Data layer</h3>
+          <ul>
+            <li><strong>Led the migration off Hasura</strong> to a custom GraphQL layer (Pothos + Drizzle) with access control in Postgres row-level security. In production.</li>
+            <li>Integrations with outside systems: JBEI ICE, Node-RED automations, S3, NCBI.</li>
+            <li>Server-side security fixes and migration-integrity checks in CI.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--coral)">Product</span>
+          <h3>For the people at the bench</h3>
+          <ul>
+            <li><strong>Led the 2026 redesign</strong>: new navigation, tabs and onboarding, plus an accessibility pass across the app.</li>
+            <li>Genome viewer, storage browser, sequence version history.</li>
+            <li>Golden Gate and Gibson cloning design tools.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--violet)">AI</span>
+          <h3>Agents that help, for real</h3>
+          <ul>
+            <li>Adapted our <strong>CoScientist copilot and Automations</strong> to how scientists actually work.</li>
+            <li>Built the team's Claude Code skills for deploys, Kubernetes tuning and PR review.</li>
+            <li>Wrote a local OpenAI/Anthropic-compatible API shim so the team runs our agents without keys.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--teal)">Dev experience</span>
+          <h3>Faster, cheaper, safer shipping</h3>
+          <ul>
+            <li><strong>Started E2E testing</strong> at the company and grew it to ~75% coverage.</li>
+            <li>Cut CI time and cloud cost: preview apps that scale to zero, right-sized and sharded test runs.</li>
+            <li>Moved the monorepo to Bun. Mentored many engineers and interns.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <p class="eyebrow">Side projects</p>
+      <h2>Apps I've shipped on my own</h2>
+      <p class="sub">Built end to end: React Native, native modules, in-app purchases, store listings and marketing sites.</p>
+      <div class="apps">
+        <div class="card app">
+          <img src="img/honorfit.png" width="72" height="72" alt="">
+          <div>
+            <h3>HonorFit Blocker</h3>
+            <p>Locks your time-sink apps until you earn screen time with pushups, situps and squats. Native blocking in Swift
+              (Screen Time) and Kotlin (Android foreground service).</p>
+            <div class="links">
+              <a href="https://apps.apple.com/us/app/honorfit-push-up-blocker/id6802871620">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.honorfit.blocker">Google Play</a>
+              <a href="https://honorfitapp.com">Website</a>
+            </div>
+          </div>
+        </div>
+        <div class="card app">
+          <img src="img/bigtuna.png" width="72" height="72" alt="">
+          <div>
+            <h3>The Big Tuna</h3>
+            <p>A fast, accurate tuner for guitar, bass, ukulele and 12 other instruments, with on-device pitch detection.
+              Audio never leaves the phone.</p>
+            <div class="links">
+              <a href="https://play.google.com/store/apps/details?id=com.thebigtuna.guitartuner">Google Play</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:44px">Merged upstream contributions</h3>
+      <ul class="prs">
+        <li><a href="https://github.com/palantir/blueprint/pull/3426">Palantir Blueprint</a>: Select and InputGroup fixes</li>
+        <li><a href="https://github.com/apollographql/apollo-client/pull/3081">Apollo Client</a> and <a href="https://github.com/apollographql/apollo-client-devtools/pull/53">Apollo DevTools</a></li>
+        <li><a href="https://github.com/graphql/graphiql/pull/1566">GraphiQL</a>: syntax highlighting fix</li>
+        <li><a href="https://github.com/TanStack/table/pull/1499">TanStack Table</a>: remount / double-click fix</li>
+        <li><a href="https://github.com/redux-form/redux-form/pull/4507">redux-form</a></li>
+        <li><a href="https://github.com/react-grid-layout/react-draggable/pull/393">react-draggable</a>: three features</li>
+        <li><a href="https://github.com/cypress-io/cypress/pull/2976">Cypress</a></li>
+        <li><a href="https://github.com/react-dropzone/react-dropzone/pull/504">react-dropzone</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>Biology first, then software</h2>
+        <p>I studied bioengineering at UC Berkeley with a focus on computational biology, brewed kombucha for a year, and then
+          joined TeselaGen, where I've spent over a decade turning what scientists need into tools they actually like using.</p>
+        <p>I live on the Central Coast in Morro Bay, California. On Thursday mornings I deliver bread by bike for
+          <a href="https://slobreadbike.com">SLO Bread Bike</a>. The rest of the time you'll find me surfing, snowboarding, climbing or playing pickleball.</p>
+        <div class="chips" aria-label="Skills">
+          <span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">React Native</span>
+          <span class="chip">Node.js</span><span class="chip">Bun</span><span class="chip">GraphQL</span><span class="chip">PostgreSQL</span>
+          <span class="chip">Drizzle</span><span class="chip">Cypress</span><span class="chip">Playwright</span>
+          <span class="chip">Kubernetes</span><span class="chip">GCP</span><span class="chip">Claude Code</span>
+        </div>
+      </div>
+      <dl class="facts">
+        <dt>Based in</dt><dd>Morro Bay, CA · Pacific time · US citizen</dd>
+        <dt>Looking for</dt><dd>Senior or Staff full-stack / product roles, fully remote</dd>
+        <dt>Interests</dt><dd>Biotech and scientific tools, devtools, AI products</dd>
+        <dt>Education</dt><dd>B.S. Bioengineering, UC Berkeley</dd>
+        <dt>Languages</dt><dd>English, Spanish, Portuguese, French</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's talk</h2>
+      <p class="sub">I'm looking for my next fully remote role. The fastest way to reach me is email.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:trich1230@gmail.com">trich1230@gmail.com</a>
+        <a class="btn" href="resume.pdf">Resume (PDF)</a>
+        <a class="btn" href="https://www.linkedin.com/in/thomas-willheim-204a4092/">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Thomas Willheim</span>
+    <span>The map above is drawn the way Open Vector Editor draws plasmids.</span>
+  </div>
+</footer>
+
+<script>
+// Draws the hero plasmid map: feature arrows on a backbone ring, labels with leader lines,
+// and a few "cut sites" in the style of OVE's restriction enzyme labels.
+(() => {
+  const svg = document.getElementById("plasmid");
+  const NS = "http://www.w3.org/2000/svg";
+  const C = 250, R = 150;
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const pt = (r, a) => { const t = (a * Math.PI) / 180; return [C + r * Math.sin(t), C - r * Math.cos(t)]; };
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); (parent || svg).appendChild(n); return n; };
+
+  const features = [
+    { name: "TypeScript", a0: 4, a1: 62, r: R, color: "--blue" },
+    { name: "React", a0: 68, a1: 128, r: R, color: "--teal" },
+    { name: "Node / Bun", a0: 134, a1: 178, r: R, color: "--amber" },
+    { name: "Postgres", a0: 184, a1: 240, r: R, color: "--blue" },
+    { name: "GraphQL", a0: 246, a1: 292, r: R, color: "--coral" },
+    { name: "AI agents", a0: 298, a1: 352, r: R, color: "--violet" },
+    { name: "Bioengineering", a0: 20, a1: 150, r: R - 34, color: "--coral", rev: true },
+    { name: "Open source", a0: 200, a1: 330, r: R - 34, color: "--teal", rev: true },
+  ];
+  const cuts = [{ name: "MorroI", a: 40 }, { name: "SurfI", a: 165 }, { name: "BreadI", a: 268 }];
+
+  const g = el("g", { id: "plasmid-rot" });
+  el("circle", { cx: C, cy: C, r: R + 18, fill: "none", stroke: css("--line"), "stroke-width": 1.5 }, g);
+  for (let a = 0; a < 360; a += 30) {
+    const [x1, y1] = pt(R + 18, a), [x2, y2] = pt(R + 24, a);
+    el("line", { x1, y1, x2, y2, stroke: css("--muted"), "stroke-width": 1 }, g);
+  }
+
+  const W = 22, HEAD = 7;
+  for (const f of features) {
+    const ro = f.r + W / 2, ri = f.r - W / 2;
+    const s = f.rev ? f.a1 : f.a0, e = f.rev ? f.a0 : f.a1, dir = f.rev ? -1 : 1;
+    const eb = e - dir * HEAD, large = Math.abs(eb - s) > 180 ? 1 : 0, sweepOut = f.rev ? 0 : 1, sweepIn = f.rev ? 1 : 0;
+    const [x0, y0] = pt(ro, s), [x1, y1] = pt(ro, eb), [xt, yt] = pt(f.r, e), [x2, y2] = pt(ri, eb), [x3, y3] = pt(ri, s);
+    const d = `M${x0},${y0} A${ro},${ro} 0 ${large} ${sweepOut} ${x1},${y1} L${xt},${yt} L${x2},${y2} A${ri},${ri} 0 ${large} ${sweepIn} ${x3},${y3} Z`;
+    el("path", { d, fill: css(f.color), opacity: f.r < R ? 0.85 : 1 }, g);
+
+    // Text along the arc, inside the feature.
+    const id = "arc-" + f.name.replace(/\W/g, "");
+    const mid = (f.a0 + f.a1) / 2, flip = mid > 100 && mid < 260;
+    const [ax, ay] = pt(f.r, flip ? f.a1 : f.a0), [bx, by] = pt(f.r, flip ? f.a0 : f.a1);
+    el("path", { id, d: `M${ax},${ay} A${f.r},${f.r} 0 0 ${flip ? 0 : 1} ${bx},${by}`, fill: "none" }, g);
+    const t = el("text", { "font-size": 11.5, "font-weight": 600, fill: "#fff", "font-family": "ui-monospace, Menlo, monospace", dy: 4 }, g);
+    const tp = el("textPath", { href: "#" + id, startOffset: "50%", "text-anchor": "middle" }, t);
+    tp.textContent = f.name;
+  }
+
+  for (const c of cuts) {
+    const [x1, y1] = pt(R + 18, c.a), [x2, y2] = pt(R + 40, c.a), [lx, ly] = pt(R + 50, c.a);
+    el("line", { x1, y1, x2, y2, stroke: css("--coral"), "stroke-width": 1 }, g);
+    const t = el("text", { x: lx, y: ly + 4, "font-size": 12, "font-style": "italic", fill: css("--coral"),
+      "font-family": "ui-monospace, Menlo, monospace", "text-anchor": c.a < 180 ? "start" : "end" }, g);
+    t.textContent = c.name;
+  }
+
+  const t1 = el("text", { x: C, y: C - 4, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: css("--ink"), "font-family": "ui-monospace, Menlo, monospace" });
+  t1.textContent = "pTW-2026";
+  const t2 = el("text", { x: C, y: C + 16, "text-anchor": "middle", "font-size": 12, fill: css("--muted"), "font-family": "ui-monospace, Menlo, monospace" });
+  t2.textContent = "11 yrs · 1,800+ commits";
+})();
+</script>
+</body>
+</html>
