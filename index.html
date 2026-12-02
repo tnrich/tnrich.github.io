@@ -52,6 +52,11 @@
 
   .hero { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 56px; }
   @media (max-width: 900px) { .hero { grid-template-columns: minmax(0,1fr); padding-top: 40px; } .hero svg { max-width: 440px; margin: 0 auto; } }
+  .who { display: flex; align-items: center; gap: 16px; }
+  .avatar { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid var(--card);
+            box-shadow: 0 0 0 1px var(--line), 0 10px 24px -12px rgba(15, 30, 40, .45); }
+  .portrait { width: 100%; max-width: 260px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; display: block;
+              margin-bottom: 24px; border: 1px solid var(--line); box-shadow: 0 20px 50px -24px rgba(15, 30, 40, .4); }
   .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--teal);
             background: var(--teal-soft); padding: 5px 12px; border-radius: 999px; }
   .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 25%, transparent); }
@@ -134,7 +139,10 @@
 <main id="main">
   <div class="wrap hero" id="top">
     <div>
-      <span class="status">Open to remote roles</span>
+      <div class="who">
+        <img class="avatar" src="img/thomas.jpg" width="76" height="76" alt="Thomas Willheim">
+        <span class="status">Open to remote roles</span>
+      </div>
       <h1>I build software for scientists.</h1>
       <p class="lede">I'm a <strong>senior full-stack engineer</strong> with 11 years at TeselaGen, building a LIMS for synthetic biology:
         TypeScript and React up front, GraphQL and Postgres underneath. I created <strong>Open Vector Editor</strong>, an open-source DNA editor
@@ -288,6 +296,8 @@
           <span class="chip">Kubernetes</span><span class="chip">GCP</span><span class="chip">Claude Code</span>
         </div>
       </div>
+      <div>
+      <img class="portrait" src="img/thomas.jpg" width="450" height="450" alt="Thomas Willheim smiling outdoors, wearing a gray suit and blue tie." loading="lazy">
       <dl class="facts">
         <dt>Based in</dt><dd>Morro Bay, CA · Pacific time · US citizen</dd>
         <dt>Looking for</dt><dd>Senior or Staff full-stack / product roles, fully remote</dd>
@@ -295,6 +305,7 @@
         <dt>Education</dt><dd>B.S. Bioengineering, UC Berkeley</dd>
         <dt>Languages</dt><dd>English, Spanish, Portuguese, French</dd>
       </dl>
+      </div>
     </div>
   </section>
 
